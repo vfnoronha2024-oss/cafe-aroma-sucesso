@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornada Concluída — Café com Aroma de Sucesso</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>☕</text></svg>">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+/* ══ COMPLETE PAGE ══════════════════════════════════════ */
+body { overflow-x: hidden; }
+
+/* Partículas de fundo */
+.particles {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.p {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: particle-float linear infinite;
+}
+
+@keyframes particle-float {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: .15; }
+  90%  { opacity: .08; }
+  100% { transform: translateY(-20px) rotate(720deg); opacity: 0; }
+}
+
+/* Grade */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,.02) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,.02) 80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.app-header { z-index: 100; position: relative; }
+
+/* ── Hero final ─────────────────────────────────────────── */
+.hero-final {
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+}
+
+.hero-final::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 500px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-icon {
+  display: block;
+  font-size: 56px;
+  margin-bottom: 28px;
+  filter: drop-shadow(0 0 32px rgba(201,168,76,.5));
+  animation: vapor 3s ease-in-out infinite;
+}
+
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 7px;
+  color: var(--gold);
+  opacity: .75;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.hero-final h1 {
+  font-size: clamp(36px, 7vw, 72px);
+  line-height: 1.08;
+  margin-bottom: 24px;
+}
+
+.hero-final .sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(17px, 2.5vw, 22px);
+  color: var(--cream-m);
+  max-width: 560px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+
+/* Número grande decorativo */
+.big-21 {
+  font-family: var(--font-display);
+  font-size: clamp(120px, 20vw, 220px);
+  font-weight: 700;
+  line-height: .85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,.1);
+  user-select: none;
+  display: block;
+  margin: 0 auto -40px;
+  pointer-events: none;
+  position: relative;
+  z-index: 0;
+}
+
+.hero-final h1 { position: relative; z-index: 1; }
+
+/* ── Divider decorativo ─────────────────────────────────── */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto 60px;
+}
+.gold-divider::before, .gold-divider::after {
+  content: ''; flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dim));
+}
+.gold-divider::after {
+  background: linear-gradient(to left, transparent, var(--gold-dim));
+}
+.gold-divider-icon {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: .6;
+  white-space: nowrap;
+}
+
+/* ── Stats row ──────────────────────────────────────────── */
+.stats-complete {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  max-width: 480px;
+  margin: 0 auto 64px;
+  border: 1px solid var(--line-soft);
+}
+
+.stat-c {
+  flex: 1;
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+}
+.stat-c + .stat-c::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: var(--line);
+}
+.stat-c-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-c-lbl {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+/* ── Texto de encerramento ──────────────────────────────── */
+.closing-text {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.closing-block {
+  background: linear-gradient(160deg, #171108, #0e0c08);
+  border: 1px solid var(--gold-border);
+  padding: 52px 56px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: .5;
+}
+
+.closing-block::after {
+  content: '"';
+  position: absolute;
+  bottom: -30px; right: 20px;
+  font-family: var(--font-display);
+  font-size: 200px;
+  color: var(--gold);
+  opacity: .04;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.closing-block p {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 2.05;
+  color: var(--cream);
+  position: relative;
+  z-index: 1;
+}
+
+.closing-block .block-lbl {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: .65;
+  margin-bottom: 24px;
+  display: block;
+}
+
+/* ── Declaração final ───────────────────────────────────── */
+.final-declaration {
+  text-align: center;
+  padding: 48px 24px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  margin: 48px 0;
+  position: relative;
+}
+
+.final-declaration::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.final-decl-text {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3.5vw, 30px);
+  font-style: italic;
+  color: var(--gold-light);
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: text-shadow .25s;
+}
+.final-decl-text:hover {
+  text-shadow: 0 0 32px rgba(201,168,76,.4);
+}
+
+.final-decl-hint {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 14px;
+}
+
+/* ── Continuar ──────────────────────────────────────────── */
+.continue-section {
+  text-align: center;
+  padding: 0 24px 48px;
+}
+
+.continue-section h3 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.continue-section p {
+  font-size: 14px;
+  color: var(--cream-m);
+  font-style: italic;
+  max-width: 440px;
+  margin: 0 auto 28px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Habits to keep ─────────────────────────────────────── */
+.habits-section {
+  max-width: 680px;
+  margin: 0 auto 64px;
+  padding: 0 24px;
+}
+
+.habits-section h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.habit-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  padding: 20px 18px;
+  text-align: center;
+  transition: border-color .25s;
+}
+.habit-card:hover { border-color: var(--gold-dim); }
+
+.habit-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,.22);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.habit-text {
+  font-size: 13px;
+  color: var(--cream-m);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.complete-footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--line-soft);
+  margin-top: auto;
+}
+.complete-footer p {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  opacity: .45;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .closing-block { padding: 32px 24px; }
+  .closing-block p { font-size: 17px; }
+  .stats-complete { margin-left: 24px; margin-right: 24px; }
+  .btn-row .btn { flex: 1 1 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay loading -->
+<div id="overlay"><div class="spin"></div></div>
+
+<!-- Partículas -->
+<div class="particles" id="particles"></div>
+
+<div class="page-content">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-icon">☕</span>
+        <span class="brand-text"><em>Café</em> com Aroma de Sucesso</span>
+      </a>
+      <div class="hdr-right">
+        <span class="hdr-day" style="color:var(--gold);opacity:.8;">21 DE 21 ✓</span>
+        <button class="btn-sair" id="btn-logout">SAIR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra completa -->
+  <div class="top-bar">
+    <div class="top-bar-fill" style="width:100%"></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-final">
+    <span class="eyebrow">JORNADA CONCLUÍDA · 21 DIAS DE ATIVAÇÃO</span>
+    <span class="big-21">21</span>
+    <h1>Você <em>chegou.</em></h1>
+    <p class="sub">Não se sente "motivado". Sente-se diferente — com a tranquilidade quieta de quem honrou um compromisso consigo mesmo e sobreviveu ao processo inteiro.</p>
+
+    <div class="gold-divider">
+      <span class="gold-divider-icon">◈ CAFÉ COM AROMA DE SUCESSO ◈</span>
+    </div>
+
+    <div class="stats-complete">
+      <div class="stat-c">
+        <span class="stat-c-num">21</span>
+        <span class="stat-c-lbl">DIAS</span>
+      </div>
+      <div class="stat-c">
+        <span class="stat-c-num">3</span>
+        <span class="stat-c-lbl">FASES</span>
+      </div>
+      <div class="stat-c">
+        <span class="stat-c-num">∞</span>
+        <span class="stat-c-lbl">IMPACTO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Texto de encerramento -->
+  <div class="closing-text">
+
+    <div class="closing-block anim-up">
+      <span class="block-lbl">O QUE COMEÇA AGORA</span>
+      <p>
+        Há algo que acontece quando uma pessoa conclui os 21 dias desta jornada
+        que é difícil de colocar em palavras — mas que quem viveu reconhece
+        imediatamente quando vê em alguém.<br><br>
+        Não é motivação. Motivação é combustível que acaba. O que fica depois do
+        Dia 21 é mais quieto, mais sólido, mais permanente. É a tranquilidade
+        de alguém que honrou um compromisso com quem mais importa:<br>
+        <strong>ele mesmo, diante de Deus.</strong>
+      </p>
+    </div>
+
+    <div class="closing-block anim-up d2">
+      <span class="block-lbl">A PROVA QUE VOCÊ CARREGA</span>
+      <p>
+        Você não vai se sentir "chegado".<br>
+        Vai se sentir <em>diferente</em>.<br><br>
+        Como alguém que encontrou a versão de si mesmo que sempre suspeitou que
+        existia — mas nunca tinha tido a disciplina de ir buscar.<br><br>
+        Essa versão não precisa de mais motivação. Ela já sabe o caminho.
+        Ela já provou que consegue percorrê-lo.<br><br>
+        <strong>E essa prova não desaparece. Ela fica. Ela constrói. Ela se acumula.</strong>
+      </p>
+    </div>
+
+    <!-- Declaração final -->
+    <div class="final-declaration anim-up d3">
+      <p class="final-decl-text" id="final-decl">
+        "Cheguei ao final e percebi: não terminei.<br>
+        Apenas aprendi a começar do lugar certo — todos os dias."
+      </p>
+      <p class="final-decl-hint">↑ Toque na declaração e leia em voz alta uma última vez</p>
+    </div>
+
+  </div>
+
+  <!-- Hábitos para carregar -->
+  <div class="habits-section anim-up d3">
+    <h3>Os três pilares que você <em>carrega</em></h3>
+    <div class="habits-grid">
+      <div class="habit-card">
+        <div class="habit-num">I</div>
+        <div class="habit-text">O ritual da manhã como ato sagrado de intenção</div>
+      </div>
+      <div class="habit-card">
+        <div class="habit-num">II</div>
+        <div class="habit-text">A disciplina que não depende de motivação para existir</div>
+      </div>
+      <div class="habit-card">
+        <div class="habit-num">III</div>
+        <div class="habit-text">A fé que age antes de ver o resultado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuar / Recomeçar -->
+  <div class="continue-section anim-up d4">
+    <h3>O que vem <em>depois</em></h3>
+    <p>Os 21 dias ensinaram que a xícara de café da manhã pode ser o ato mais poderoso do seu dia. Esse ritual não termina — ele continua.</p>
+    <div class="btn-row">
+      <a href="dashboard.html" class="btn btn-ghost">VER TODOS OS DIAS</a>
+      <a href="day.html?d=1" class="btn btn-primary">RECOMEÇAR DO DIA 1 →</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="complete-footer">
+    <p>CAFÉ COM AROMA DE SUCESSO · 21 DIAS DE ATIVAÇÃO · PROGRAMA PREMIUM</p>
+  </div>
+
+</div><!-- /page-content -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+(async function() {
+  if (!CafeSupabase.isConfigured()) {
+    CAFE.toast('Configure o Supabase para liberar esta página.', true);
+    return;
+  }
+
+  var user = await CafeSupabase.requireAuth('login.html');
+  if (!user) return;
+
+  document.getElementById('btn-logout').addEventListener('click', function() {
+    CafeSupabase.signOut('login.html');
+  });
+
+  if ((await CAFE.totalCompleted()) < 21) {
+    window.location.replace('dashboard.html');
+    return;
+  }
+
+  // ── Partículas ────────────────────────────────────────
+  var container = document.getElementById('particles');
+  for (var i = 0; i < 18; i++) {
+    var p = document.createElement('span');
+    p.className = 'p';
+    var size = 2 + Math.random() * 4;
+    p.style.cssText = [
+      'width:' + size + 'px',
+      'height:' + size + 'px',
+      'left:' + Math.random() * 100 + '%',
+      'animation-duration:' + (8 + Math.random() * 14) + 's',
+      'animation-delay:' + (Math.random() * 8) + 's',
+    ].join(';');
+    container.appendChild(p);
+  }
+
+  // ── Declaração interativa ─────────────────────────────
+  document.getElementById('final-decl').addEventListener('click', function() {
+    var el = this;
+    el.style.color      = 'var(--gold-pale)';
+    el.style.textShadow = '0 0 40px rgba(201,168,76,.5)';
+    setTimeout(function() {
+      el.style.color      = '';
+      el.style.textShadow = '';
+    }, 2500);
+    CAFE.toast('Declare em voz alta. Você merece ouvir a sua própria voz.');
+  });
+
+  CAFE.hideOverlay();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café com Aroma de Sucesso — Entrar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>☕</text></svg>">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,.022) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,.022) 80px);
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: 15%; left: 50%; transform: translateX(-50%);
+  width: 560px; height: 320px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.065) 0%, transparent 70%);
+  pointer-events: none;
+}
+.login-page {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+.login-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.login-icon {
+  display: block;
+  font-size: 44px;
+  margin-bottom: 22px;
+  filter: drop-shadow(0 0 24px rgba(201,168,76,.35));
+  animation: vapor 4s ease-in-out infinite;
+}
+.login-head h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+.login-head p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--cream-m);
+  margin: 0;
+}
+.login-box {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 40px 36px 36px;
+  position: relative;
+}
+.login-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: .6;
+}
+.login-box .lbl { margin-bottom: 28px; }
+.login-error {
+  background: rgba(217,85,85,.08);
+  border: 1px solid rgba(217,85,85,.25);
+  color: var(--error);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 20px;
+  display: none;
+}
+.login-error.show { display: block; }
+#btn-login {
+  width: 100%;
+  margin-top: 4px;
+  padding: 17px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  transition: all .3s var(--ease);
+}
+#btn-login.loading {
+  opacity: .7;
+  pointer-events: none;
+}
+#btn-login.loading::before {
+  content: '';
+  display: inline-block;
+  width: 13px; height: 13px;
+  border: 2px solid rgba(8,7,6,.3);
+  border-top-color: #080706;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 11px;
+}
+.login-links a { color: var(--muted); transition: color .2s; }
+.login-links a:hover { color: var(--gold); }
+.login-foot {
+  text-align: center;
+  margin-top: 32px;
+}
+.login-foot p {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  opacity: .5;
+}
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(9,8,6,.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 800;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 40px 36px;
+  width: 100%; max-width: 380px;
+  margin: 20px;
+  position: relative;
+}
+.modal-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: .5;
+}
+.modal-box h3 { font-size: 22px; margin-bottom: 10px; }
+.modal-box > p { font-size: 13px; color: var(--cream-m); margin-bottom: 24px; font-style: italic; }
+.modal-actions { display: flex; gap: 12px; margin-top: 16px; }
+.modal-actions .btn { flex: 1; font-size: 9px; padding: 13px; }
+.modal-msg {
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 10px;
+  display: none;
+}
+.modal-msg.ok  { color: var(--success); display: block; }
+.modal-msg.err { color: var(--error); display: block; }
+</style>
+</head>
+<body>
+
+<div class="login-page anim-up">
+  <div class="login-head">
+    <span class="login-icon">☕</span>
+    <h1><em>Café com Aroma</em><br>de Sucesso</h1>
+    <p>21 Dias de Ativação — Acesso Premium</p>
+  </div>
+
+  <div class="login-box">
+    <span class="lbl">ACESSO À JORNADA</span>
+
+    <div class="login-error" id="login-error"></div>
+
+    <div class="field">
+      <label for="email">EMAIL</label>
+      <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+    </div>
+
+    <div class="field">
+      <label for="pass">SENHA</label>
+      <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn btn-primary" id="btn-login">
+      ENTRAR NA JORNADA
+    </button>
+
+    <div class="login-links">
+      <a href="#" id="link-forgot">Esqueci minha senha</a>
+      <span style="color:var(--muted)">Acesso exclusivo</span>
+    </div>
+  </div>
+
+  <div class="login-foot">
+    <p>CAFÉ COM AROMA DE SUCESSO · PROGRAMA PREMIUM</p>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-forgot">
+  <div class="modal-box">
+    <h3>Recuperar <em>acesso</em></h3>
+    <p>Digite seu email de compra. Você receberá um link para redefinir sua senha.</p>
+
+    <div class="field">
+      <label>EMAIL</label>
+      <input type="email" id="forgot-email" placeholder="seu@email.com">
+    </div>
+
+    <div class="modal-msg" id="modal-msg"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btn-cancel">Cancelar</button>
+      <button class="btn btn-primary" id="btn-send">Enviar link</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+(async function() {
+  var emailInput = document.getElementById('email');
+  var passInput = document.getElementById('pass');
+  var btnLogin = document.getElementById('btn-login');
+  var errBox = document.getElementById('login-error');
+  var modal = document.getElementById('modal-forgot');
+  var btnCancel = document.getElementById('btn-cancel');
+  var btnSend = document.getElementById('btn-send');
+  var forgotEmail = document.getElementById('forgot-email');
+  var modalMsg = document.getElementById('modal-msg');
+
+  emailInput.focus();
+
+  if (!CafeSupabase.isConfigured()) {
+    showErr('Configure a URL e a ANON KEY do Supabase em assets/js/supabase.js.');
+    return;
+  }
+
+  // Bloco recovery: se o link de redefinição de senha aterrissar aqui,
+  // preserva o hash e redireciona para nova-senha.html antes de qualquer outra coisa.
+  var _hash = window.location.hash;
+  if (_hash && _hash.indexOf('type=recovery') !== -1) {
+    window.location.replace('nova-senha.html' + _hash);
+    return;
+  }
+
+  try {
+    await CafeSupabase.initializeAuth();
+    var currentUser = await CafeSupabase.getUser();
+    if (currentUser) {
+      window.location.replace('dashboard.html');
+      return;
+    }
+  } catch (error) {
+    showErr(error.message || 'Não foi possível iniciar a autenticação.');
+    return;
+  }
+
+  btnLogin.addEventListener('click', async function() {
+    var email = emailInput.value.trim();
+    var pass = passInput.value;
+
+    if (!email || !pass) {
+      showErr('Preencha email e senha para continuar.');
+      return;
+    }
+    if (!email.includes('@')) {
+      showErr('Digite um email válido.');
+      return;
+    }
+
+    setLoading(true, 'ENTRANDO...');
+    errBox.classList.remove('show');
+
+    var response = await CafeSupabase.client.auth.signInWithPassword({
+      email: email,
+      password: pass,
+    });
+
+    if (response.error) {
+      setLoading(false, 'ENTRAR NA JORNADA');
+      showErr(response.error.message || 'Não foi possível entrar.');
+      return;
+    }
+
+    window.location.href = 'dashboard.html';
+  });
+
+  [emailInput, passInput].forEach(function(el) {
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btnLogin.click();
+    });
+  });
+
+  document.getElementById('link-forgot').addEventListener('click', function(e) {
+    e.preventDefault();
+    modal.classList.add('open');
+    forgotEmail.focus();
+  });
+
+  btnCancel.addEventListener('click', function() {
+    modal.classList.remove('open');
+    modalMsg.className = 'modal-msg';
+    modalMsg.textContent = '';
+  });
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+    }
+  });
+
+  btnSend.addEventListener('click', async function() {
+    var email = forgotEmail.value.trim();
+    if (!email || !email.includes('@')) {
+      modalMsg.textContent = 'Digite um email válido.';
+      modalMsg.className = 'modal-msg err';
+      return;
+    }
+
+    btnSend.disabled = true;
+    btnSend.textContent = 'Enviando...';
+
+    var response = await CafeSupabase.client.auth.resetPasswordForEmail(email, {
+      redirectTo: CafeSupabase.getResetRedirectUrl(),
+    });
+
+    if (response.error) {
+      modalMsg.textContent = response.error.message || 'Não foi possível enviar o link.';
+      modalMsg.className = 'modal-msg err';
+      btnSend.textContent = 'Enviar link';
+      btnSend.disabled = false;
+      return;
+    }
+
+    modalMsg.textContent = 'Link enviado. Verifique seu email para redefinir sua senha.';
+    modalMsg.className = 'modal-msg ok';
+    btnSend.textContent = 'Enviar link';
+    btnSend.disabled = false;
+  });
+
+  function showErr(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add('show');
+  }
+
+  function setLoading(isLoading, label) {
+    btnLogin.classList.toggle('loading', isLoading);
+    btnLogin.textContent = label;
+  }
+})();
+</script>
+</body>
+</html>

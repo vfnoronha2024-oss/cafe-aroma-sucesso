@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Café com Aroma de Sucesso — Entrar</title>
+</head>
+<body>
+<script>
+(function() {
+  var hash = window.location.hash;
+  if (hash && hash.indexOf('type=recovery') !== -1) {
+    window.location.replace('nova-senha.html' + hash);
+  } else {
+    window.location.replace('login.html');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Senha — Café com Aroma de Sucesso</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>☕</text></svg>">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+/* ── Nova senha ─────────────────────────────────────── */
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,.022) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,.022) 80px);
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 10%; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.page-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.page-icon {
+  display: block;
+  font-size: 40px;
+  margin-bottom: 20px;
+  opacity: .55;
+  filter: drop-shadow(0 0 20px rgba(201,168,76,.3));
+  animation: vapor 4s ease-in-out infinite;
+}
+
+.page-head h1 {
+  font-size: clamp(24px, 5vw, 34px);
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.page-head p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--cream-m);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── Box ────────────────────────────────────────────────── */
+.form-box {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 40px 36px 36px;
+  position: relative;
+}
+
+.form-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: .55;
+}
+
+.form-box .lbl { margin-bottom: 28px; }
+
+/* ── Indicador de força da senha ────────────────────────── */
+.strength-wrap {
+  margin-top: -12px;
+  margin-bottom: 20px;
+}
+
+.strength-track {
+  height: 2px;
+  background: var(--line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  transition: width .4s var(--ease), background .4s;
+}
+
+.strength-label {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* ── Erro / Sucesso ─────────────────────────────────────── */
+.form-error {
+  background: rgba(217,85,85,.08);
+  border: 1px solid rgba(217,85,85,.25);
+  color: var(--error);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 18px;
+  display: none;
+}
+.form-error.show { display: block; }
+
+/* ── Tela de sucesso ────────────────────────────────────── */
+.success-state {
+  text-align: center;
+  padding: 20px 0 12px;
+  display: none;
+}
+
+.success-state.show { display: block; }
+
+.success-icon {
+  display: block;
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: fadeIn .5s ease both;
+}
+
+.success-state h3 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.success-state p {
+  font-size: 14px;
+  color: var(--cream-m);
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.counter-msg {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+/* ── Botão ──────────────────────────────────────────────── */
+#btn-save {
+  width: 100%;
+  padding: 17px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+#btn-save.loading {
+  opacity: .7;
+  pointer-events: none;
+}
+#btn-save.loading::before {
+  content: '';
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 2px solid rgba(8,7,6,.25);
+  border-top-color: #080706;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* ── Link voltar ────────────────────────────────────────── */
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  transition: color .2s;
+}
+.back-link:hover { color: var(--gold); opacity: 1; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.page-foot {
+  text-align: center;
+  margin-top: 32px;
+}
+.page-foot p {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  opacity: .5;
+}
+
+/* ── Eye toggle ─────────────────────────────────────────── */
+.field-wrap {
+  position: relative;
+}
+.field-wrap input {
+  padding-right: 44px;
+}
+.eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  transition: color .2s;
+  padding: 4px;
+}
+.eye-btn:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="page anim-up">
+
+  <!-- Header -->
+  <div class="page-head">
+    <span class="page-icon">☕</span>
+    <h1>Criar <em>nova senha</em></h1>
+    <p>Defina uma senha segura para acessar<br>sua jornada de 21 dias.</p>
+  </div>
+
+  <!-- Box do formulário -->
+  <div class="form-box">
+    <span class="lbl">REDEFINIR ACESSO</span>
+
+    <!-- Form state (visível por padrão) -->
+    <div id="form-state">
+      <div class="form-error" id="form-error"></div>
+
+      <!-- Nova senha -->
+      <div class="field">
+        <label for="pass1">NOVA SENHA</label>
+        <div class="field-wrap">
+          <input type="password" id="pass1" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+          <button class="eye-btn" onclick="toggleEye('pass1', this)" type="button" tabindex="-1">👁</button>
+        </div>
+      </div>
+
+      <!-- Indicador de força -->
+      <div class="strength-wrap">
+        <div class="strength-track">
+          <div class="strength-fill" id="strength-fill"></div>
+        </div>
+        <span class="strength-label" id="strength-label">FORÇA DA SENHA</span>
+      </div>
+
+      <!-- Confirmar senha -->
+      <div class="field">
+        <label for="pass2">CONFIRMAR SENHA</label>
+        <div class="field-wrap">
+          <input type="password" id="pass2" placeholder="Repita a senha" autocomplete="new-password">
+          <button class="eye-btn" onclick="toggleEye('pass2', this)" type="button" tabindex="-1">👁</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-save">
+        SALVAR NOVA SENHA
+      </button>
+    </div>
+
+    <!-- Sucesso state (oculto até salvar) -->
+    <div class="success-state" id="success-state">
+      <span class="success-icon">✓</span>
+      <h3>Senha <em>redefinida</em></h3>
+      <p>Sua senha foi atualizada com sucesso.<br>Você será redirecionado para o acesso.</p>
+      <div class="counter-msg" id="counter-msg">Redirecionando em 3 segundos...</div>
+    </div>
+  </div>
+
+  <a class="back-link" href="login.html">← Voltar para o acesso</a>
+
+  <div class="page-foot">
+    <p>CAFÉ COM AROMA DE SUCESSO · ACESSO SEGURO</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+(async function() {
+
+  var pass1      = document.getElementById('pass1');
+  var pass2      = document.getElementById('pass2');
+  var btnSave    = document.getElementById('btn-save');
+  var errBox     = document.getElementById('form-error');
+  var formState  = document.getElementById('form-state');
+  var successEl  = document.getElementById('success-state');
+  var sFill      = document.getElementById('strength-fill');
+  var sLabel     = document.getElementById('strength-label');
+  var counterMsg = document.getElementById('counter-msg');
+
+  if (!CafeSupabase.isConfigured()) {
+    showErr('Configure a URL e a ANON KEY do Supabase em assets/js/supabase.js.');
+    return;
+  }
+
+  try {
+    await CafeSupabase.initializeAuth();
+  } catch (error) {
+    showErr(error.message || 'Não foi possível validar o link de recuperação.');
+    return;
+  }
+
+  pass1.focus();
+
+  // ── Indicador de força ────────────────────────────────
+  pass1.addEventListener('input', function() {
+    var v = this.value;
+    var score = 0;
+
+    if (v.length >= 8)                       score++;
+    if (v.length >= 12)                      score++;
+    if (/[A-Z]/.test(v))                     score++;
+    if (/[0-9]/.test(v))                     score++;
+    if (/[^A-Za-z0-9]/.test(v))             score++;
+
+    var pct   = Math.round((score / 5) * 100);
+    var color = score <= 1 ? '#d95555' : score <= 3 ? '#c9a84c' : '#4caf74';
+    var label = score <= 1 ? 'FRACA' : score <= 3 ? 'MODERADA' : 'FORTE';
+
+    sFill.style.width      = pct + '%';
+    sFill.style.background = color;
+    sLabel.textContent     = 'FORÇA: ' + label;
+    sLabel.style.color     = color;
+  });
+
+  // ── Enter nos campos ──────────────────────────────────
+  [pass1, pass2].forEach(function(el) {
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btnSave.click();
+    });
+  });
+
+  // ── Validar e salvar ──────────────────────────────────
+  btnSave.addEventListener('click', async function() {
+    var v1 = pass1.value;
+    var v2 = pass2.value;
+
+    errBox.classList.remove('show');
+
+    if (!v1) {
+      showErr('Digite sua nova senha.');
+      pass1.focus();
+      return;
+    }
+
+    if (v1.length < 8) {
+      showErr('A senha precisa ter pelo menos 8 caracteres.');
+      pass1.focus();
+      return;
+    }
+
+    if (!v2) {
+      showErr('Confirme sua nova senha.');
+      pass2.focus();
+      return;
+    }
+
+    if (v1 !== v2) {
+      showErr('As senhas não coincidem. Verifique e tente novamente.');
+      pass2.focus();
+      pass2.select();
+      return;
+    }
+
+    btnSave.classList.add('loading');
+    btnSave.textContent = 'SALVANDO...';
+
+    var response = await CafeSupabase.client.auth.updateUser({
+      password: v1,
+    });
+
+    if (response.error) {
+      showErr(response.error.message || 'Não foi possível redefinir a senha.');
+      return;
+    }
+
+    formState.style.display = 'none';
+    successEl.classList.add('show');
+
+    var secs = 3;
+    var interval = setInterval(function() {
+      secs--;
+      counterMsg.textContent = 'Redirecionando em ' + secs + ' segundo' + (secs !== 1 ? 's' : '') + '...';
+      if (secs <= 0) {
+        clearInterval(interval);
+        window.location.href = 'login.html';
+      }
+    }, 1000);
+
+    CAFE.toast('Senha redefinida com sucesso!');
+  });
+
+  function showErr(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add('show');
+    btnSave.classList.remove('loading');
+    btnSave.textContent = 'SALVAR NOVA SENHA';
+  }
+
+  // ── Toggle visibilidade da senha ──────────────────────
+  window.toggleEye = function(inputId, btn) {
+    var input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+    input.focus();
+  };
+
+})();
+</script>
+</body>
+</html>

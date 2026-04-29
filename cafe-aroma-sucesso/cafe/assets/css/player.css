@@ -1,0 +1,274 @@
+/* ═══════════════════════════════════════════════════════════
+   PLAYER CSS — Premium Audio Experience
+═══════════════════════════════════════════════════════════ */
+
+.player-wrap {
+  background: linear-gradient(160deg, #161007 0%, #0c0a06 100%);
+  border: 1px solid var(--gold-border);
+  padding: 28px 24px 22px;
+  margin: 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.player-wrap::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(201,168,76,.055) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.player-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+}
+
+/* ── Loading / error state ───────────────────────────────── */
+.player-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 0;
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.player-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Waveform ────────────────────────────────────────────── */
+.wave {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  height: 44px;
+  margin-bottom: 22px;
+}
+
+.wave-bar {
+  display: block;
+  width: 3px;
+  background: linear-gradient(to top, rgba(201,168,76,.8), rgba(201,168,76,.2));
+  border-radius: 2px;
+  transform-origin: bottom;
+  transition: transform .15s ease, opacity .15s;
+  opacity: .55;
+}
+
+.wave.playing .wave-bar {
+  animation: wave-anim 1.2s ease-in-out infinite;
+  opacity: .8;
+}
+
+@keyframes wave-anim {
+  0%, 100% { transform: scaleY(1); }
+  50%       { transform: scaleY(var(--h, 1.5)); }
+}
+
+/* ── Progress track ──────────────────────────────────────── */
+.player-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.player-time {
+  font-family: var(--font-label);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 36px;
+  text-align: center;
+}
+
+.player-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(201,168,76,.12);
+  position: relative;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.player-track:hover .player-thumb { opacity: 1; }
+
+.player-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  border-radius: 3px;
+  pointer-events: none;
+  transition: width .1s linear;
+}
+
+.player-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  width: 13px; height: 13px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .2s, transform .15s;
+  cursor: grab;
+  z-index: 2;
+}
+.player-thumb:active { cursor: grabbing; transform: translateX(-50%) translateY(-50%) scale(1.15); }
+
+/* ── Controls ────────────────────────────────────────────── */
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  color: var(--cream-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .2s, transform .15s;
+}
+.ctrl-btn:hover { color: var(--gold-light); }
+
+.ctrl-skip {
+  width: 32px; height: 32px;
+  opacity: .6;
+}
+.ctrl-skip:hover { opacity: 1; }
+.ctrl-skip svg { width: 26px; height: 26px; }
+
+.ctrl-play {
+  width: 58px; height: 58px;
+  background: linear-gradient(135deg, var(--gold), #d4a830);
+  border-radius: 50%;
+  color: #07060400;
+  transition: all .2s;
+  animation: pulse 3s ease-in-out infinite;
+}
+.ctrl-play:hover { transform: scale(1.07); box-shadow: 0 0 32px rgba(201,168,76,.35); animation: none; }
+.ctrl-play:active { transform: scale(.96); }
+.ctrl-play svg { width: 20px; height: 20px; fill: #0a0805; }
+
+.ctrl-play .ic-play  { display: block; }
+.ctrl-play .ic-pause { display: none; }
+.ctrl-play.playing .ic-play  { display: none; }
+.ctrl-play.playing .ic-pause { display: block; }
+
+/* ── Velocidade ──────────────────────────────────────────── */
+.player-speed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.player-speed-lbl {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.spd-btn {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: none;
+  border: 1px solid transparent;
+  padding: 4px 9px;
+  cursor: pointer;
+  border-radius: var(--r);
+  transition: all .2s;
+}
+.spd-btn:hover  { color: var(--gold); border-color: var(--gold-dim); }
+.spd-btn.active { color: var(--gold-light); border-color: var(--gold-dim); background: rgba(201,168,76,.06); }
+
+/* ── Nota sem áudio (placeholder) ────────────────────────── */
+.audio-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 36px 20px;
+  text-align: center;
+  background: linear-gradient(160deg, #161007, #0c0a06);
+  border: 1px solid var(--gold-border);
+  margin: 24px 0;
+}
+
+.audio-placeholder-icon {
+  font-size: 36px;
+  opacity: .4;
+  filter: drop-shadow(0 0 12px rgba(201,168,76,.2));
+}
+
+.audio-placeholder p {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  max-width: 280px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.audio-placeholder .lbl { opacity: .5; }
+
+/* ── Responsividade do player ───────────────────────────── */
+@media (max-width: 480px) {
+  .player-wrap {
+    padding: 22px 16px 18px;
+    margin: 18px 0;
+  }
+
+  .ctrl-play {
+    width: 54px;
+    height: 54px;
+  }
+
+  .player-controls {
+    gap: 16px;
+  }
+
+  .wave {
+    height: 36px;
+    gap: 2px;
+  }
+
+  .wave-bar {
+    width: 2.5px;
+  }
+
+  .spd-btn {
+    padding: 5px 8px;
+    font-size: 7.5px;
+  }
+}

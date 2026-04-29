@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornada — Café com Aroma de Sucesso</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>☕</text></svg>">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+/* ── Dashboard ────────────────────────────────────────── */
+
+/* Hero */
+.hero {
+  padding: 64px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 420px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.065) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.hero-greeting {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  opacity: .75;
+  margin-bottom: 18px;
+}
+
+.hero-icon {
+  display: block;
+  font-size: 36px;
+  margin: 0 auto 20px;
+  opacity: .6;
+  filter: drop-shadow(0 0 16px rgba(201,168,76,.3));
+  animation: vapor 4s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 50px);
+  margin-bottom: 0;
+  line-height: 1.12;
+}
+
+/* ── Stats bar ──────────────────────────────────────────── */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 36px auto 0;
+  max-width: 500px;
+  border: 1px solid var(--line-soft);
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+  padding: 18px 12px;
+  position: relative;
+}
+
+.stat + .stat::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: var(--line);
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-lbl {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+/* ── Barra de progresso global ──────────────────────────── */
+.global-prog {
+  max-width: 500px;
+  margin: 20px auto 0;
+  padding: 0 24px;
+}
+
+.global-prog-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.global-prog-track {
+  height: 2px;
+  background: var(--line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.global-prog-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  border-radius: 2px;
+  transition: width 1s var(--ease);
+}
+
+/* ── CTA Continuar ──────────────────────────────────────── */
+.cta-continue {
+  max-width: 860px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(135deg, #181107, #0e0c07);
+  border: 1px solid var(--gold-dim);
+  padding: 32px 36px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .25s, box-shadow .25s;
+  flex-wrap: wrap;
+}
+
+.cta-card:hover {
+  border-color: rgba(201,168,76,.4);
+  box-shadow: 0 0 40px rgba(201,168,76,.06);
+  color: inherit;
+  opacity: 1;
+}
+
+.cta-card::before {
+  display: none;
+}
+
+.cta-card-inner h3 { font-size: clamp(17px, 3vw, 22px); margin-bottom: 6px; }
+.cta-card-inner p  { font-size: 13px; color: var(--muted); font-style: italic; margin: 0; }
+
+.cta-day-tag {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  opacity: .75;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ── Seção de fase ──────────────────────────────────────── */
+.section-phase {
+  max-width: 860px;
+  margin: 52px auto 0;
+  padding: 0 24px;
+}
+
+.phase-header {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.phase-tag {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: .7;
+  white-space: nowrap;
+}
+
+.phase-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.phase-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-left: auto;
+}
+
+/* ── Grid de dias ───────────────────────────────────────── */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* ── Card de dia ────────────────────────────────────────── */
+.day-card {
+  display: block;
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  padding: 20px 18px;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .25s var(--ease), background .25s, transform .2s;
+}
+
+.day-card:hover { opacity: 1; }
+
+.day-card.unlocked:hover {
+  border-color: var(--gold-dim);
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+
+.day-card.today {
+  border-color: rgba(201,168,76,.28);
+  background: linear-gradient(140deg, #161007, #0e0c07);
+}
+
+.day-card.today::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.day-card.completed {
+  border-color: rgba(76,175,116,.14);
+}
+
+.day-card.locked {
+  opacity: .38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-num {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  opacity: .75;
+}
+
+.card-icon {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card-icon.done { color: var(--success); }
+.card-icon.now  { color: var(--gold-light); }
+
+.card-badge {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 2px 9px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.card-ref {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* ── Banner conclusão ───────────────────────────────────── */
+.done-banner {
+  max-width: 700px;
+  margin: 64px auto 80px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.done-num {
+  font-family: var(--font-display);
+  font-size: 160px;
+  font-weight: 700;
+  line-height: .85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,.12);
+  display: block;
+  margin-bottom: -20px;
+  user-select: none;
+}
+
+.done-banner h2 { font-size: clamp(26px, 4.5vw, 44px); margin-bottom: 18px; }
+
+.done-banner p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--cream-m);
+  line-height: 1.85;
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+/* ── Footer do dashboard ────────────────────────────────── */
+.dash-footer {
+  text-align: center;
+  padding: 48px 24px;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 64px;
+}
+.dash-footer p {
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  opacity: .5;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .days-grid { grid-template-columns: 1fr 1fr; }
+  .cta-card  { padding: 24px 20px; }
+  .phase-sub { display: none; }
+  .stats-row { max-width: 100%; margin: 28px 16px 0; }
+  .global-prog { max-width: 100%; }
+  .done-num { font-size: 100px; }
+  .hdr-day  { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay loading -->
+<div id="overlay"><div class="spin"></div></div>
+
+<!-- Header -->
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-icon">☕</span>
+      <span class="brand-text"><em>Café</em> com Aroma de Sucesso</span>
+    </a>
+    <div class="hdr-right">
+      <span class="hdr-day" id="hdr-day-info"></span>
+      <button class="btn-sair" id="btn-logout">SAIR</button>
+    </div>
+  </div>
+</header>
+
+<!-- Barra de progresso -->
+<div class="top-bar">
+  <div class="top-bar-fill" id="top-fill" style="width:0%"></div>
+</div>
+
+<!-- Conteúdo gerado por JS -->
+<main id="main"></main>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+(async function() {
+  var C    = CAFE;
+  var main = document.getElementById('main');
+
+  if (!CafeSupabase.isConfigured()) {
+    main.innerHTML = '<div class="hero"><h1>Configure o Supabase</h1><p style="margin-top:16px;color:var(--muted)">Preencha `assets/js/supabase.js` para liberar a área de membros.</p></div>';
+    C.hideOverlay();
+    return;
+  }
+
+  var user = await CafeSupabase.requireAuth('login.html');
+  if (!user) return;
+
+  document.getElementById('btn-logout').addEventListener('click', function() {
+    CafeSupabase.signOut('login.html');
+  });
+
+  var done = await C.totalCompleted();
+  var cur = await C.currentDay();
+  var pct = Math.round((done / 21) * 100);
+
+  // ── Header info ───────────────────────────────────────
+  document.getElementById('hdr-day-info').textContent =
+    done < 21 ? 'DIA ' + C.pad(cur) + ' DE 21' : 'JORNADA COMPLETA';
+
+  // ── Progresso topo ────────────────────────────────────
+  setTimeout(function() {
+    document.getElementById('top-fill').style.width = pct + '%';
+  }, 100);
+
+  // ── Saudação por horário ──────────────────────────────
+  var h = new Date().getHours();
+  var greet = h < 12 ? 'BOM DIA' : h < 18 ? 'BOA TARDE' : 'BOA NOITE';
+
+  // ── Título hero ───────────────────────────────────────
+  var heroTitle = done === 0
+    ? 'Sua jornada começa <em>hoje.</em>'
+    : done === 21
+    ? 'Você <em>completou</em><br>os 21 dias.'
+    : 'Você está no <em>Dia ' + cur + '</em>.';
+
+  // ── Monta HTML ────────────────────────────────────────
+  var html = '';
+
+  // Hero
+  html += [
+    '<div class="hero anim-up">',
+      '<div class="hero-greeting">' + greet + ' · ' + user.email.toUpperCase() + '</div>',
+      '<span class="hero-icon">☕</span>',
+      '<h1>' + heroTitle + '</h1>',
+
+      '<div class="stats-row">',
+        '<div class="stat">',
+          '<span class="stat-num">' + done + '</span>',
+          '<span class="stat-lbl">CONCLUÍDOS</span>',
+        '</div>',
+        '<div class="stat">',
+          '<span class="stat-num">' + (done < 21 ? cur : 21) + '</span>',
+          '<span class="stat-lbl">DIA ATUAL</span>',
+        '</div>',
+        '<div class="stat">',
+          '<span class="stat-num">' + (21 - done) + '</span>',
+          '<span class="stat-lbl">RESTANTES</span>',
+        '</div>',
+      '</div>',
+
+      '<div class="global-prog">',
+        '<div class="global-prog-labels">',
+          '<span>PROGRESSO</span>',
+          '<span>' + done + ' de 21</span>',
+        '</div>',
+        '<div class="global-prog-track">',
+          '<div class="global-prog-fill" id="global-fill" style="width:0%"></div>',
+        '</div>',
+      '</div>',
+
+    '</div>',
+  ].join('');
+
+  // CTA do dia atual
+  if (done < 21) {
+    var today = C.getDay(cur);
+    var phase = C.getPhase(cur);
+    html += [
+      '<div class="cta-continue anim-up d2">',
+        '<a class="cta-card" href="day.html?d=' + cur + '">',
+          '<div class="cta-card-inner">',
+            '<span class="cta-day-tag">FASE ' + phase.id + ' — ' + phase.name + ' · DIA ' + C.pad(cur) + '</span>',
+            '<h3>' + today.title + '</h3>',
+            '<p>' + today.verse.ref + ' · Continue de onde parou</p>',
+          '</div>',
+          '<button class="btn btn-primary" style="pointer-events:none;white-space:nowrap">CONTINUAR →</button>',
+        '</a>',
+      '</div>',
+    ].join('');
+  }
+
+  // Fases + dias
+  var progress = await C.getProgress();
+  C.PHASES.forEach(function(phase, pi) {
+    var phaseDays = C.DAYS.filter(function(d){ return d.phase === phase.id; });
+
+    html += [
+      '<div class="section-phase anim-up d' + (pi + 3) + '">',
+        '<div class="phase-header">',
+          '<span class="phase-tag">FASE ' + phase.id + '</span>',
+          '<span class="phase-name">' + phase.name + '</span>',
+          '<span class="phase-sub">' + phase.subtitle + '</span>',
+        '</div>',
+        '<div class="days-grid">',
+    ].join('');
+
+    phaseDays.forEach(function(day) {
+      var isDone = !!(progress[day.id] && progress[day.id].completed);
+      var unlocked = day.id === 1 || !!(progress[day.id - 1] && progress[day.id - 1].completed);
+      var isToday  = !isDone && day.id === cur;
+
+      var cls = 'day-card';
+      if (isDone)       cls += ' completed unlocked';
+      else if (isToday) cls += ' today unlocked';
+      else if (unlocked)cls += ' unlocked';
+      else              cls += ' locked';
+
+      var icon   = isDone ? '<span class="card-icon done">✓</span>'
+                 : isToday ? '<span class="card-icon now">▶</span>'
+                 : unlocked ? '<span class="card-icon">→</span>'
+                 : '<span class="card-icon">🔒</span>';
+
+      var href = (isDone || unlocked) ? 'day.html?d=' + day.id : '#';
+      var badge = isToday ? '<div class="card-badge">HOJE</div>' : '';
+
+      html += [
+        '<a class="' + cls + '" href="' + href + '">',
+          '<div class="card-top">',
+            '<span class="card-num">DIA ' + C.pad(day.id) + '</span>',
+            icon,
+          '</div>',
+          badge,
+          '<div class="card-title">' + day.title + '</div>',
+          '<div class="card-ref">' + day.verse.ref + '</div>',
+        '</a>',
+      ].join('');
+    });
+
+    html += '</div></div>';
+  });
+
+  // Banner de conclusão
+  if (done === 21) {
+    html += [
+      '<div class="done-banner anim-up">',
+        '<span class="done-num">21</span>',
+        '<h2>Você <em>chegou.</em></h2>',
+        '<p>Não se sente "motivado". Sente-se diferente — com a tranquilidade quieta de quem honrou um compromisso consigo mesmo e sobreviveu ao processo inteiro.</p>',
+        '<a href="complete.html" class="btn btn-primary">VER ENCERRAMENTO DA JORNADA →</a>',
+      '</div>',
+    ].join('');
+  }
+
+  // Footer
+  html += [
+    '<div class="dash-footer">',
+      '<p>CAFÉ COM AROMA DE SUCESSO · 21 DIAS DE ATIVAÇÃO · PROGRAMA PREMIUM</p>',
+    '</div>',
+  ].join('');
+
+  document.getElementById('main').innerHTML = html;
+
+  // Barra de progresso global (animação após render)
+  setTimeout(function() {
+    var el = document.getElementById('global-fill');
+    if (el) el.style.width = pct + '%';
+  }, 200);
+
+  // Remove overlay
+  C.hideOverlay();
+
+})();
+</script>
+</body>
+</html>

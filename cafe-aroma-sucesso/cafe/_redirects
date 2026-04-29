@@ -1,0 +1,3 @@
+# Supabase recovery links land on nova-senha.html with a hash fragment
+# Static HTML handles it natively — no server redirect needed.
+/nova-senha  /nova-senha.html  200

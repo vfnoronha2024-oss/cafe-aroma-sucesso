@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia — Café com Aroma de Sucesso</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>☕</text></svg>">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/player.css">
+<style>
+/* ── Day page ─────────────────────────────────────────── */
+
+.day-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Hero do dia ────────────────────────────────────────── */
+.day-hero {
+  padding: 52px 0 28px;
+}
+
+.day-phase-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: .72;
+}
+.day-phase-row::after {
+  content: ''; flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.day-num-big {
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: .9;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,.14);
+  margin-bottom: -16px;
+  user-select: none;
+  display: block;
+}
+
+.day-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 42px);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+/* Badge concluído */
+.badge-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--success);
+  border: 1px solid rgba(76,175,116,.28);
+  background: rgba(76,175,116,.07);
+  padding: 7px 16px;
+  margin-bottom: 18px;
+}
+
+/* ── Seção label ────────────────────────────────────────── */
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.sec-label::after {
+  content: ''; flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+/* ── Reflexão ───────────────────────────────────────────── */
+.reflection-text {
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--body);
+  margin-bottom: 0;
+}
+
+/* ── Direção ────────────────────────────────────────────── */
+.action-block {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  padding: 22px 24px;
+  margin: 28px 0;
+  position: relative;
+}
+
+.action-block::before {
+  content: 'DIREÇÃO';
+  position: absolute;
+  top: -9px; left: 16px;
+  background: var(--bg);
+  padding: 0 8px;
+  font-family: var(--font-label);
+  font-size: 7px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  opacity: .75;
+}
+
+.action-text {
+  font-size: 14.5px;
+  color: var(--cream-m);
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* ── Botão concluir ─────────────────────────────────────── */
+.complete-section {
+  text-align: center;
+  padding: 28px 0 20px;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 12px;
+}
+
+.complete-section > p {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+#btn-complete {
+  min-width: 250px;
+  padding: 18px 36px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  transition: all .3s var(--ease);
+}
+
+#btn-complete.done {
+  background: var(--success) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  pointer-events: none;
+  animation: none !important;
+}
+
+#btn-complete.loading::before {
+  content: '';
+  display: inline-block;
+  width: 13px; height: 13px;
+  border: 2px solid rgba(8,7,6,.25);
+  border-top-color: #0a0806;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* ── Navegação entre dias ───────────────────────────────── */
+.day-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0 64px;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  transition: color .2s;
+}
+.nav-link:hover { color: var(--gold); opacity: 1; }
+.nav-link.invisible { visibility: hidden; }
+
+.nav-link svg { width: 14px; height: 14px; stroke: currentColor; }
+
+.nav-all {
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  transition: color .2s;
+}
+.nav-all:hover { color: var(--gold); opacity: 1; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .day-num-big { font-size: 64px; }
+  .day-title { font-size: clamp(22px, 5vw, 32px); }
+  #btn-complete { min-width: auto; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay -->
+<div id="overlay"><div class="spin"></div></div>
+
+<!-- Header -->
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-icon">☕</span>
+      <span class="brand-text"><em>Café</em> com Aroma de Sucesso</span>
+    </a>
+    <div class="hdr-right">
+      <span class="hdr-day" id="hdr-label">—</span>
+      <a href="dashboard.html" class="btn-sair">← INÍCIO</a>
+    </div>
+  </div>
+</header>
+
+<!-- Barra fina de progresso -->
+<div class="top-bar">
+  <div class="top-bar-fill" id="top-fill" style="width:0%"></div>
+</div>
+
+<!-- Conteúdo principal (injetado por JS) -->
+<div class="day-wrap" id="day-root"></div>
+
+<!-- Player container -->
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/player.js"></script>
+<script>
+(async function() {
+  var C = CAFE;
+
+  // ── Lê ?d=N da URL ────────────────────────────────────
+  var params = new URLSearchParams(window.location.search);
+  var dayId  = parseInt(params.get('d'), 10);
+
+  if (!CafeSupabase.isConfigured()) {
+    document.getElementById('day-root').innerHTML = '<div class="day-hero"><h1 class="day-title">Configure o Supabase</h1><p class="reflection-text">Preencha `assets/js/supabase.js` para liberar a jornada.</p></div>';
+    C.hideOverlay();
+    return;
+  }
+
+  var user = await CafeSupabase.requireAuth('login.html');
+  if (!user) return;
+
+  if (!dayId || dayId < 1 || dayId > 21) {
+    window.location.href = 'dashboard.html';
+    return;
+  }
+
+  // ── Verifica acesso ───────────────────────────────────
+  if (!(await C.isUnlocked(dayId))) {
+    C.toast('Este dia ainda não está desbloqueado.', true);
+    setTimeout(function(){ window.location.href = 'dashboard.html'; }, 1500);
+    C.hideOverlay();
+    return;
+  }
+
+  var day       = C.getDay(dayId);
+  var phase     = C.getPhase(dayId);
+  var isDone    = await C.isCompleted(dayId);
+  var totalDone = await C.totalCompleted();
+  var pct       = Math.round((totalDone / 21) * 100);
+  var savedPos  = await C.getAudioPos(dayId);
+
+  // ── Título da página ──────────────────────────────────
+  document.title = 'Dia ' + dayId + ' — ' + day.title;
+
+  // ── Header label ─────────────────────────────────────
+  document.getElementById('hdr-label').textContent =
+    'DIA ' + C.pad(dayId) + ' · FASE ' + phase.id;
+
+  // ── Barra topo ───────────────────────────────────────
+  setTimeout(function() {
+    document.getElementById('top-fill').style.width = pct + '%';
+  }, 150);
+
+  // ── Monta HTML do dia ─────────────────────────────────
+  var prevLink = dayId > 1
+    ? '<a class="nav-link" href="day.html?d=' + (dayId - 1) + '">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>'
+      + 'DIA ' + C.pad(dayId - 1)
+      + '</a>'
+    : '<span class="nav-link invisible">—</span>';
+
+  var nextUnlocked = isDone && dayId < 21;
+  var nextLink = dayId < 21
+    ? (nextUnlocked
+        ? '<a class="nav-link" href="day.html?d=' + (dayId + 1) + '">'
+          + 'DIA ' + C.pad(dayId + 1)
+          + '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'
+          + '</a>'
+        : '<span class="nav-link" data-next-day style="opacity:.3">DIA ' + C.pad(dayId + 1) + ' 🔒</span>')
+    : '<span class="nav-link invisible">—</span>';
+
+  var badgeDone = isDone
+    ? '<div class="badge-done">✓ DIA CONCLUÍDO</div>'
+    : '';
+
+  var completeBtn = isDone
+    ? '<button class="btn btn-primary" id="btn-complete" disabled style="pointer-events:none;background:var(--success);box-shadow:none">✓ DIA CONCLUÍDO</button>'
+    : '<p>Concluiu o áudio e a prática de hoje?</p>'
+      + '<button class="btn btn-primary" id="btn-complete">MARCAR COMO CONCLUÍDO</button>';
+
+  document.getElementById('day-root').innerHTML = [
+
+    // ── Hero ──────────────────────────────────────────────
+    '<div class="day-hero anim-up">',
+      '<div class="day-phase-row">FASE ' + phase.id + ' · ' + phase.name + '</div>',
+      '<span class="day-num-big">' + C.pad(dayId) + '</span>',
+      '<h1 class="day-title">' + day.title + '</h1>',
+      badgeDone,
+
+      // Versículo
+      '<div class="verse">',
+        '<div class="verse-ref">' + day.verse.ref + '</div>',
+        '<p class="verse-text">' + day.verse.text + '</p>',
+      '</div>',
+    '</div>',
+
+    // ── Player ────────────────────────────────────────────
+    '<div class="anim-up d2">',
+      '<div class="sec-label">ÁUDIO DO DIA</div>',
+      '<div id="audio-container"></div>',
+    '</div>',
+
+    // ── Reflexão ──────────────────────────────────────────
+    '<div class="anim-up d3">',
+      '<div class="sec-label">REFLEXÃO</div>',
+      '<p class="reflection-text">' + day.reflection + '</p>',
+    '</div>',
+
+    // ── Direção ───────────────────────────────────────────
+    '<div class="action-block anim-up d4">',
+      '<p class="action-text">' + day.action + '</p>',
+    '</div>',
+
+    // ── Declaração ────────────────────────────────────────
+    '<div class="declaration anim-up d4">',
+      '<span class="lbl" style="margin-bottom:10px;display:block;">DECLARAÇÃO · DIGA EM VOZ ALTA</span>',
+      '<p class="declaration-text" id="decl-text">"' + day.declaration + '"</p>',
+      '<p class="declaration-hint">↑ Toque na declaração e repita em voz alta — com convicção.</p>',
+    '</div>',
+
+    // ── Concluir ──────────────────────────────────────────
+    '<div class="complete-section anim-up d5">',
+      completeBtn,
+    '</div>',
+
+    // ── Navegação ─────────────────────────────────────────
+    '<div class="day-nav">',
+      prevLink,
+      '<a class="nav-all" href="dashboard.html">TODOS OS DIAS</a>',
+      nextLink,
+    '</div>',
+
+  ].join('');
+
+  // ── Inicializa player ─────────────────────────────────
+  var player = new CafePlayer({
+    container: 'audio-container',
+    url:       C.AUDIO_URLS[dayId] || '',
+    startPos:  savedPos,
+    dayId:     dayId,
+    onSave:    function(pos) { C.saveAudioPos(dayId, pos); },
+    onEnd:     function() {
+      // Pulsa o botão de conclusão ao terminar o áudio
+      var btn = document.getElementById('btn-complete');
+      if (btn && !isDone) {
+        btn.style.animation = 'pulse 1.5s ease-in-out 3';
+        C.toast('Áudio concluído! Marque o dia como concluído.');
+      }
+    },
+  });
+
+  // ── Declaração interativa ─────────────────────────────
+  document.getElementById('decl-text').addEventListener('click', function() {
+    var el = this;
+    el.style.color       = 'var(--gold-pale)';
+    el.style.textShadow  = '0 0 28px rgba(201,168,76,.45)';
+    setTimeout(function() {
+      el.style.color      = '';
+      el.style.textShadow = '';
+    }, 2200);
+  });
+
+  // ── Botão de conclusão ────────────────────────────────
+  var btnComplete = document.getElementById('btn-complete');
+  if (btnComplete && !isDone) {
+    btnComplete.addEventListener('click', function() {
+      btnComplete.classList.add('loading');
+      btnComplete.textContent = 'SALVANDO...';
+      btnComplete.disabled = true;
+
+      setTimeout(async function() {
+        try {
+          await C.markComplete(dayId);
+        } catch (error) {
+          btnComplete.classList.remove('loading');
+          btnComplete.textContent = 'MARCAR COMO CONCLUÍDO';
+          btnComplete.disabled = false;
+          C.toast(error.message || 'Não foi possível salvar o progresso.', true);
+          return;
+        }
+        isDone = true;
+
+        btnComplete.classList.remove('loading');
+        btnComplete.classList.add('done');
+        btnComplete.textContent = '✓ DIA CONCLUÍDO';
+        btnComplete.disabled = true;
+
+        C.toast('Dia ' + dayId + ' concluído! Excelente.');
+
+        // Atualiza barra de topo
+        var newDone = await C.totalCompleted();
+        document.getElementById('top-fill').style.width =
+          Math.round((newDone / 21) * 100) + '%';
+
+        // Habilita link do próximo dia
+        if (dayId < 21) {
+          var lockedNext = document.querySelector('[data-next-day]');
+          if (lockedNext) {
+            var a = document.createElement('a');
+            a.className = 'nav-link';
+            a.href = 'day.html?d=' + (dayId + 1);
+            a.innerHTML = 'DIA ' + C.pad(dayId + 1)
+              + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>';
+            lockedNext.parentNode.replaceChild(a, lockedNext);
+          }
+        }
+
+        // Redireciona: dia 21 → complete, outros → próximo dia
+        setTimeout(function() {
+          if (dayId === 21) {
+            window.location.href = 'complete.html';
+          } else {
+            window.location.href = 'dashboard.html';
+          }
+        }, 1600);
+      }, 700);
+    });
+  }
+
+  // ── Remove overlay ────────────────────────────────────
+  C.hideOverlay();
+
+})();
+</script>
+</body>
+</html>
